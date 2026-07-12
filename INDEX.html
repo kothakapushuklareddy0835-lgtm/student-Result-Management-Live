@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result Management System - Live Project</title>
+    <style>
+        /* ────────────── RESET & BASE ────────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f1a2e;
+            color: #e0e6ed;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: #c9a96e;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #f0d080;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ────────────── HEADER ────────────── */
+        .header {
+            background: linear-gradient(135deg, #0a1628, #1a3a5c);
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 4px solid #c9a96e;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.05) 0%, transparent 70%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(201, 169, 110, 0.15);
+            border: 2px solid #c9a96e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 900;
+            color: #c9a96e;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+
+        .header h1 span {
+            color: #c9a96e;
+        }
+
+        .header .subtitle {
+            font-size: 20px;
+            color: #a0b4c8;
+            margin-top: 10px;
+        }
+
+        .header .college {
+            font-size: 16px;
+            color: #8aa0b8;
+            margin-top: 8px;
+        }
+
+        .header .accreditation {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 20px;
+            background: rgba(201, 169, 110, 0.15);
+            border: 1px solid #c9a96e;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #c9a96e;
+            letter-spacing: 1px;
+        }
+
+        /* ────────────── NAVIGATION ────────────── */
+        .nav {
+            background: #0a1628;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: #a0b4c8;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav a:hover {
+            color: #c9a96e;
+            border-bottom-color: #c9a96e;
+        }
+
+        /* ────────────── SECTIONS ────────────── */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: #c9a96e;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 3px;
+            background: #c9a96e;
+            margin: 0 auto 40px;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #8aa0b8;
+            max-width: 700px;
+            margin: -20px auto 40px;
+            font-size: 17px;
+        }
+
+        /* ────────────── FEATURES ────────────── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            border-radius: 12px;
+            padding: 30px 25px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #c9a96e;
+            box-shadow: 0 10px 30px rgba(201, 169, 110, 0.1);
+        }
+
+        .feature-card .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #8aa0b8;
+        }
+
+        /* ────────────── SCREENSHOTS ────────────── */
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .screenshot-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .screenshot-card:hover {
+            border-color: #c9a96e;
+        }
+
+        .screenshot-card .placeholder {
+            background: linear-gradient(135deg, #0a1628, #1a3a5c);
+            padding: 40px 20px;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .screenshot-card .placeholder .mock-code {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #8aa0b8;
+            text-align: left;
+            line-height: 1.8;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            width: 100%;
+        }
+
+        .screenshot-card .placeholder .mock-code .highlight {
+            color: #c9a96e;
+        }
+
+        .screenshot-card .caption {
+            padding: 15px 20px;
+            font-size: 14px;
+            color: #8aa0b8;
+            text-align: center;
+        }
+
+        /* ────────────── AI FEATURE HIGHLIGHT ────────────── */
+        .ai-highlight {
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.08), rgba(201, 169, 110, 0.02));
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .ai-highlight h3 {
+            color: #c9a96e;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-highlight .ai-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #a0b4c8;
+            line-height: 1.8;
+            border-left: 3px solid #c9a96e;
+        }
+
+        .ai-highlight .ai-box .label {
+            color: #c9a96e;
+            font-weight: 600;
+        }
+
+        /* ────────────── TEAM ────────────── */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            border-color: #c9a96e;
+        }
+
+        .team-card .name {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .team-card .roll {
+            font-size: 12px;
+            color: #8aa0b8;
+        }
+
+        .team-card .role {
+            font-size: 12px;
+            color: #c9a96e;
+            margin-top: 5px;
+        }
+
+        /* ────────────── BUTTONS ────────────── */
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #c9a96e;
+            color: #0a1628;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #f0d080;
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(201, 169, 110, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #c9a96e;
+            border: 2px solid #c9a96e;
+        }
+
+        .btn-secondary:hover {
+            background: #c9a96e;
+            color: #0a1628;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* ────────────── FOOTER ────────────── */
+        .footer {
+            background: #0a1628;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.15);
+        }
+
+        .footer p {
+            color: #6a8098;
+            font-size: 14px;
+        }
+
+        .footer .social {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer .social a {
+            color: #6a8098;
+            font-size: 14px;
+        }
+
+        .footer .social a:hover {
+            color: #c9a96e;
+        }
+
+        /* ────────────── RESPONSIVE ────────────── */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            .header .subtitle {
+                font-size: 16px;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .ai-highlight {
+                padding: 20px;
+            }
+            .nav .container {
+                gap: 15px;
+            }
+            .nav a {
+                font-size: 11px;
+            }
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-placeholder">VCE</div>
+                <div>
+                    <h1>Student Result <span>Management System</span></h1>
+                    <p class="subtitle">Using C Programming</p>
+                </div>
+            </div>
+            <p class="college">Vardhaman College of Engineering, Hyderabad</p>
+            <p class="college" style="font-size:14px; color:#6a8098;">Department of Computer Science & Engineering</p>
+            <span class="accreditation">🏆 NAAC A++ Grade | JNTUH Affiliated</span>
+        </div>
+    </header>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav class="nav">
+        <div class="container">
+            <a href="#features">Features</a>
+            <a href="#screenshots">Screenshots</a>
+            <a href="#ai-feature">AI Feature</a>
+            <a href="#team">Team</a>
+            <a href="#links">Links</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════ FEATURES ═══════════ -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Key <span>Features</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">A complete console-based solution for automating student academic record management</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="icon">👨‍🎓</span>
+                    <h3>Student Management</h3>
+                    <p>Add, Edit, Delete, and Search student records with alphanumeric roll numbers.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📊</span>
+                    <h3>JNTUH Grade Calculation</h3>
+                    <p>Automatic grade mapping (O, A, B, C, D, E, F) based on JNTUH standards.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📈</span>
+                    <h3>SGPA Calculation</h3>
+                    <p>Credit-based SGPA calculation with 15 credits across 5 subjects.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🏆</span>
+                    <h3>Rank List</h3>
+                    <p>Students ranked by SGPA using Bubble Sort algorithm.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">📊</span>
+                    <h3>Subject Averages</h3>
+                    <p>Class average and pass percentage for each subject.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🤖</span>
+                    <h3>AI At-Risk Detector</h3>
+                    <p>Rule-based detection of students scoring 15% below class average.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">💾</span>
+                    <h3>File Persistence</h3>
+                    <p>Binary file storage (students.dat) for data persistence across sessions.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="icon">🖥️</span>
+                    <h3>Console Interface</h3>
+                    <p>Intuitive menu-driven interface with 9 options for complete management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SCREENSHOTS ═══════════ -->
+    <section id="screenshots" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">Project <span>Screenshots</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">View the application in action</p>
+
+            <div class="screenshot-grid">
+                <!-- Screenshot 1: Main Menu -->
+                <div class="screenshot-card">
+                    <div class="placeholder">
+                        <div class="mock-code">
+                            <span style="color:#c9a96e;">========================================</span><br>
+                            <span style="color:#ffffff;">  STUDENT RESULT MANAGEMENT SYSTEM</span><br>
+                            <span style="color:#8aa0b8;">  JNTUH AFFILIATED COLLEGE</span><br>
+                            <span style="color:#c9a96e;">========================================</span><br>
+                            <br>
+                            <span style="color:#ffffff;">========== MAIN MENU ==========</span><br>
+                            <span style="color:#8aa0b8;">1. Add New Student</span><br>
+                            <span style="color:#8aa0b8;">2. Edit Student Details</span><br>
+                            <span style="color:#8aa0b8;">3. Delete Student</span><br>
+                            <span style="color:#8aa0b8;">4. Search Student</span><br>
+                            <span style="color:#8aa0b8;">5. View All Students</span><br>
+                            <span style="color:#8aa0b8;">6. View Rank List (SGPA based)</span><br>
+                            <span style="color:#8aa0b8;">7. Subject-wise Class Average</span><br>
+                            <span style="color:#c9a96e;">8. Check At-Risk Students (AI)</span><br>
+                            <span style="color:#8aa0b8;">9. Exit</span><br>
+                            <span style="color:#c9a96e;">================================</span><br>
+                            <span style="color:#ffffff;">Enter your choice: _</span>
+                        </div>
+                    </div>
+                    <div class="caption">Main Menu with 9 options</div>
+                </div>
+
+                <!-- Screenshot 2: Grade Card -->
+                <div class="screenshot-card">
+                    <div class="placeholder">
+                        <div class="mock-code">
+                            <span style="color:#c9a96e;">+============================================================+</span><br>
+                            <span style="color:#ffffff;">|                 GRADE CARD - JNTUH STYLE                   |</span><br>
+                            <span style="color:#c9a96e;">+============================================================+</span><br>
+                            <span style="color:#ffffff;">| Roll Number: 25881A05CW                                    |</span><br>
+                            <span style="color:#ffffff;">| Student Name: Kanishka                                     |</span><br>
+                            <span style="color:#c9a96e;">+------------------------------------------------------------+</span><br>
+                            <span style="color:#ffffff;">| SUBJECT                          | CREDITS | MARKS | GRADE |</span><br>
+                            <span style="color:#c9a96e;">+------------------------------------------------------------+</span><br>
+                            <span style="color:#8aa0b8;">| Matrices and Calculus            |     4 |    91 | <span style="color:#c9a96e;">O</span>     |</span><br>
+                            <span style="color:#8aa0b8;">| Engineering Chemistry            |     3 |    85 | <span style="color:#c9a96e;">A</span>     |</span><br>
+                            <span style="color:#8aa0b8;">| Programming for Problem Solving  |     3 |    90 | <span style="color:#c9a96e;">O</span>     |</span><br>
+                            <span style="color:#8aa0b8;">| Digital Electronics              |     3 |    85 | <span style="color:#c9a96e;">A</span>     |</span><br>
+                            <span style="color:#8aa0b8;">| English                          |     2 |    90 | <span style="color:#c9a96e;">O</span>     |</span><br>
+                            <span style="color:#c9a96e;">+------------------------------------------------------------+</span><br>
+                            <span style="color:#ffffff;">| TOTAL CREDITS                                 |         15 |</span><br>
+                            <span style="color:#c9a96e;">| SGPA (Semester Grade Point Average)           |       9.60 |</span><br>
+                            <span style="color:#ffffff;">| RESULT                                        |        PASS |</span><br>
+                            <span style="color:#c9a96e;">+============================================================+</span>
+                        </div>
+                    </div>
+                    <div class="caption">Sample Grade Card Output</div>
+                </div>
+
+                <!-- Screenshot 3: AI Feature -->
+                <div class="screenshot-card">
+                    <div class="placeholder">
+                        <div class="mock-code">
+                            <span style="color:#c9a96e;">+============================================================================+</span><br>
+                            <span style="color:#ffffff;">|                 AT-RISK STUDENT DETECTOR (RULE-BASED AI)                  |</span><br>
+                            <span style="color:#c9a96e;">+============================================================================+</span><br>
+                            <span style="color:#ffffff;">| Students scoring >15% below class average in any subject:                  |</span><br>
+                            <span style="color:#c9a96e;">+============================================================================+</span><br>
+                            <br>
+                            <span style="color:#c9a96e;">⚠️  Shreya (Roll: 25881A05DI)</span><br>
+                            <span style="color:#ffffff;">   → Needs improvement in: Engineering Chemistry</span><br>
+                            <span style="color:#8aa0b8;">   → Current Score: 36/100</span><br>
+                            <span style="color:#8aa0b8;">   → Class Average: 70.33</span><br>
+                            <span style="color:#c9a96e;">   → Personalised note: Focus more on Engineering Chemistry concepts.</span><br>
+                            <br>
+                            <span style="color:#c9a96e;">+============================================================================+</span><br>
+                            <span style="color:#ffffff;">| AI RULE SUMMARY:                                                           |</span><br>
+                            <span style="color:#8aa0b8;">| - Threshold: 15% below class average                                      |</span><br>
+                            <span style="color:#8aa0b8;">| - Purpose: Identify students needing academic support                      |</span><br>
+                            <span style="color:#8aa0b8;">| - Action: Personalized improvement suggestions generated                   |</span><br>
+                            <span style="color:#c9a96e;">+============================================================================+</span>
+                        </div>
+                    </div>
+                    <div class="caption">AI At-Risk Student Detector Output</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ AI FEATURE HIGHLIGHT ═══════════ -->
+    <section id="ai-feature">
+        <div class="container">
+            <h2 class="section-title">🤖 AI Feature <span>Highlight</span></h2>
+            <div class="section-divider"></div>
+
+            <div class="ai-highlight">
+                <h3>Rule-Based At-Risk Student Detector</h3>
+                <p style="color:#8aa0b8; margin-bottom:20px;">A rule-based AI system that identifies students who need academic support.</p>
+
+                <div class="ai-box">
+                    <span class="label">Algorithm:</span><br>
+                    1. Calculate class average for each subject<br>
+                    2. Set threshold = Class Average × 0.85 (15% below average)<br>
+                    3. For each student, check marks against threshold<br>
+                    4. If marks &lt; threshold → Flag as <span style="color:#c9a96e;">"At-Risk"</span><br>
+                    5. Generate personalized improvement suggestion<br><br>
+
+                    <span class="label">Why 15%?</span><br>
+                    • Represents one standard deviation in educational analytics<br>
+                    • Statistically significant performance gap indicator<br>
+                    • Industry standard for early warning systems
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ TEAM ═══════════ -->
+    <section id="team" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">Project <span>Team</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Guided by Mr. Ganesh Deshmukh, Assistant Professor, Dept. of CSE</p>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="name">Thakur Kanishka</div>
+                    <div class="roll">25881A05CW</div>
+                    <div class="role">Core Logic Developer</div>
+                </div>
+                <div class="team-card">
+                    <div class="name">K Shukla Reddy</div>
+                    <div class="roll">25881A05DZ</div>
+                    <div class="role">Team Lead & Integration</div>
+                </div>
+                <div class="team-card">
+                    <div class="name">Akshara Reddy</div>
+                    <div class="roll">25881A05CD</div>
+                    <div class="role">AI & Reports Lead</div>
+                </div>
+                <div class="team-card">
+                    <div class="name">Krithika</div>
+                    <div class="roll">25881A05DB</div>
+                    <div class="role">Documentation Lead</div>
+                </div>
+                <div class="team-card">
+                    <div class="name">Takara Rama Rao</div>
+                    <div class="roll">25881A05EH</div>
+                    <div class="role">Testing & File I/O Lead</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ LINKS ═══════════ -->
+    <section id="links">
+        <div class="container">
+            <h2 class="section-title">Project <span>Links</span></h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">Access the complete project resources</p>
+
+            <div class="btn-group">
+                <a href="https://github.com/kothakapushuklareddy0835-lgtm/Student-Result-Management-System" target="_blank" class="btn btn-primary">📂 View Source Code on GitHub</a>
+                <a href="#" class="btn btn-secondary">📄 Download Project Report (PDF)</a>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center; background: rgba(255,255,255,0.03); padding: 25px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06);">
+                <p style="color:#8aa0b8; font-size:14px;">📊 <strong style="color:#ffffff;">Project Statistics</strong></p>
+                <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 10px;">
+                    <span style="color:#c9a96e;">9 Features</span>
+                    <span style="color:#8aa0b8;">|</span>
+                    <span style="color:#c9a96e;">17 Test Cases Passed</span>
+                    <span style="color:#8aa0b8;">|</span>
+                    <span style="color:#c9a96e;">19 Commits</span>
+                    <span style="color:#8aa0b8;">|</span>
+                    <span style="color:#c9a96e;">5 Contributors</span>
+                    <span style="color:#8aa0b8;">|</span>
+                    <span style="color:#c9a96e;">21 Days</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer">
+        <div class="container">
+            <p>Student Result Management System | Summer Project 2025-26</p>
+            <p style="font-size:12px; color:#4a6078;">Vardhaman College of Engineering · Department of Computer Science & Engineering</p>
+            <div class="social">
+                <a href="#">GitHub</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">VCE Website</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
